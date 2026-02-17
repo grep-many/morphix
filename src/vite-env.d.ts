@@ -1,0 +1,11 @@
+/// <reference types="vite/client" />
+
+declare module "*.fbx" {
+  const src: string;
+  export default src;
+}
+
+declare module "*.vrm" {
+  const src: string;
+  export default src;
+}
