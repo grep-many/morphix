@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+
   /* Define keyframes inside the theme block */
   @keyframes fade-in-up {
     from {
@@ -29,9 +30,6 @@
   /* Link keyframes to animation names */
   --animate-fade-in-up: fade-in-up 1s ease-out forwards;
   --animate-fade-in-down: fade-in-down 1s ease-out forwards;
-
-  /* Custom Animation Delays */
-  --animate-duration-1500: 1500ms;
 }
 
 /* Base styles using native CSS */
@@ -39,4 +37,20 @@
   body {
     @apply m-0 h-screen w-screen;
   }
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
+
+.animation-delay-1000 {
+  animation-delay: 1000ms;
+}
+
+.animation-delay-1500 {
+  animation-delay: 1500ms;
 }

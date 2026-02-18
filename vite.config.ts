@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  assetsInclude: ["**/*.fbx", "**/*.vrm"],
+  assetsInclude: ["**/*.fbx", "**/*.glb", "**/*.vrm"],
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [{ find: "@", replacement: path.resolve(__dirname, "src") }],
