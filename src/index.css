@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-
   /* Define keyframes inside the theme block */
   @keyframes fade-in-up {
     from {

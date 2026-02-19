@@ -17,8 +17,8 @@ export const Experience = () => {
       <directionalLight intensity={2} position={[10, 10, 5]} />
       <directionalLight intensity={2} position={[-10, 10, 5]} />
 
-      <group>
-        <Gltf src={SoundStageFinalGLB} position={[0, -0.25, -1.4]} scale={0.05} />
+      <group position-y={-1.25}>
+        <Gltf src={SoundStageFinalGLB} position-z={-1.4} position-x={-0.5} scale={0.65} />
       </group>
       <EffectComposer>
         <Bloom minmapBlur intensity={0.7} />
