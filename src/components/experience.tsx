@@ -15,7 +15,7 @@ export const Experience = () => {
       />
       <Environment preset="sunset" />
       <directionalLight intensity={2} position={[10, 10, 5]} />
-      <directionalLight intensity={2} position={[-10, 10, 5]} />
+      <directionalLight intensity={2} position={[-10, 10, 2]} />
 
       <group position-y={-1.25}>
         <Gltf src={SoundStageFinalGLB} position-z={-1.4} position-x={-0.5} scale={0.65} />

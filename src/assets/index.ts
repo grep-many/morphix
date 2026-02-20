@@ -17,3 +17,5 @@ export {
   VRM8087383217573817818,
   SoundStageFinalGLB,
 };
+export * from "@/assets/icons/video-off";
+export * from "@/assets/icons/video";
