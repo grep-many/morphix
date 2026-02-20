@@ -1,10 +1,23 @@
-import { SoundStageFinalGLB } from "@/assets";
+import { SoundStageFinalGLB, VRM262410318834873893, VRM3636451243928341470, VRM3859814441197244330, VRM8087383217573817818 } from "@/assets";
 import { CameraControls, Environment, Gltf } from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
+import { useControls } from "leva";
 import { useRef } from "react";
 
 export const Experience = () => {
   const controlsRef = useRef<CameraControls>(null);
+
+  const { avatar } = useControls("VRM", {
+    avatar: {
+      value: VRM3859814441197244330,
+      options: {
+        VRM262410318834873893,
+        VRM3636451243928341470,
+        VRM8087383217573817818,
+        VRM3859814441197244330,
+      },
+    },
+  });
   return (
     <>
       <CameraControls
