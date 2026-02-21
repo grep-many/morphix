@@ -1,12 +1,11 @@
 import { Loader } from "@react-three/drei";
-import { CameraWidget, Experience, UI } from "@/components";
+import { CameraWidget, Experience } from "@/components";
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
 
 export default function App() {
   return (
     <>
-      <UI />
       <CameraWidget />
       <Loader />
       <Canvas shadows camera={{ position: [0.25, 0.25, 2], fov: 30 }}>
