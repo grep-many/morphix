@@ -2,15 +2,74 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+    <!-- Responsive / Mobile -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+  
+    <!-- Primary Meta -->
+    <title>Morphix — Real-Time AI Motion Capture for VRM Avatars</title>
+    <meta
+      name="description"
+      content="Morphix is a browser-based AI motion capture system that maps real-time webcam input to VRM avatars using MediaPipe, Kalidokit, and Three.js."
+    />
+  
+    <!-- Theme -->
+    <meta name="theme-color" content="#020617" />
+    <meta name="background-color" content="#020617" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#7A5CFF" />
-    <meta name="description" content="Morphix - Motion, perception, and interactive tracking platform." />
+  
+    <!-- Orientation / Fullscreen -->
+    <meta name="screen-orientation" content="landscape" />
+    <meta name="x5-orientation" content="landscape" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="full-screen" content="yes" />
+  
+    <!-- Apple PWA -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Morphix</title>
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Morphix" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+  
+    <!-- SEO -->
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="Morphix, VRM, Motion Capture, MediaPipe Holistic, Kalidokit, Three.js, React Three Fiber, WebGL, VTuber, Real-time Animation, Browser AI"
+    />
+  
+    <!-- Open Graph (Social Preview) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Morphix — Real-Time AI Motion Capture" />
+    <meta
+      property="og:description"
+      content="Control VRM avatars in real time using your webcam. Powered by MediaPipe, Kalidokit, and Three.js."
+    />
+    <meta property="og:url" content="." />
+    <meta property="og:image" content="/preview/morphix-preview.png" />
+  
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Morphix — AI Motion Capture for VRM Avatars"
+    />
+    <meta
+      name="twitter:description"
+      content="Real-time browser-based motion capture for VRM avatars using AI and WebGL."
+    />
+    <meta name="twitter:image" content="/preview/morphix-preview.png" />
   </head>
   <body>
     <script type="module" src="/src/main.tsx"></script>

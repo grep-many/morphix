@@ -15,6 +15,7 @@ Designed for:
 
 ## 🏷 Badges
 
+![License](https://img.shields.io/badge/License-MIT-blue.svg)
 ![React](https://img.shields.io/badge/React-19-blue)
 ![Three.js](https://img.shields.io/badge/Three.js-0.182-black)
 ![Vite](https://img.shields.io/badge/Vite-7.x-purple)
@@ -355,7 +356,7 @@ Optional:
 
 # 📜 License
 
-Private project. Add a LICENSE file to formalize distribution terms.
+MIT License. See [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE).
 
 ---
 

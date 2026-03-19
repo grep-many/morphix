@@ -16,18 +16,22 @@ import {
 export const Experience = () => {
   const controlsRef = useRef<CameraControls>(null);
 
-  const { avatar } = useControls("VRM", {
+  const avatarMap = {
+    "Avatar 1": VRM262410318834873893,
+    "Avatar 2": VRM3636451243928341470,
+    "Avatar 3": VRM8087383217573817818,
+    "Avatar 4": VRM3859814441197244330,
+  } as const;
+  type AvatarKey = keyof typeof avatarMap;
+
+  const { avatar: avatarKey } = useControls("VRM", {
     avatar: {
-      // Use the imported variable as the default value
-      value: VRM3859814441197244330,
-      options: {
-        "Avatar 1": VRM262410318834873893,
-        "Avatar 2": VRM3636451243928341470,
-        "Avatar 3": VRM8087383217573817818,
-        "Avatar 4": VRM3859814441197244330,
-      },
+      value: "Avatar 4" as AvatarKey,
+      options: Object.keys(avatarMap) as AvatarKey[],
     },
   });
+  const avatar = avatarMap[avatarKey as AvatarKey];
+  const avatarRotationY = avatarKey !== "Avatar 2" ? Math.PI : 0;
 
   return (
     <>
@@ -44,7 +48,7 @@ export const Experience = () => {
 
       <group position-y={-1.25}>
         {/* avatar here is now the path/URL provided by your asset import */}
-        <VRMAvatar key={avatar} avatar={avatar} />
+        <VRMAvatar key={avatar} avatar={avatar} rotationY={avatarRotationY} />
 
         <Gltf src={SoundStageFinalGLB} position-z={-1.4} position-x={-0.5} scale={0.65} />
       </group>

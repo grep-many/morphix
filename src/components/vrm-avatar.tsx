@@ -4,12 +4,21 @@ import { useFrame, useThree, useLoader } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
 import { VRMLoaderPlugin, VRMUtils, type VRM, type VRMHumanBoneName } from "@pixiv/three-vrm";
-import { Face, Hand, Pose, type TFace, type THand, type TPose } from "kalidokit";
+import {
+  Face,
+  Hand,
+  Pose,
+  type HandKeys,
+  type Side,
+  type TFace,
+  type THand,
+  type TPose,
+} from "kalidokit";
 import { useControls } from "leva";
 
 import { useVideoRecognition } from "@/hooks";
 import { remapMixamoAnimationToVrm } from "@/utils";
-import type { Results } from "@mediapipe/holistic";
+import type { NormalizedLandmarkList, Results } from "@mediapipe/holistic";
 import { FBXBreathingIdle, FBXSwingDancing, FBXThrillerPart2 } from "@/assets";
 
 type GroupProps = JSX.IntrinsicElements["group"];
@@ -17,12 +26,19 @@ type GroupProps = JSX.IntrinsicElements["group"];
 const tmpQuat = new THREE.Quaternion();
 const tmpEuler = new THREE.Euler();
 const lookAtDestination = new THREE.Vector3(0, 0, 0);
+const lookAtWorldPosition = new THREE.Vector3();
+
+type ResultsWithWorldLandmarks = Results & {
+  poseWorldLandmarks?: NormalizedLandmarkList;
+  za?: NormalizedLandmarkList;
+};
 
 interface VRMAvatarProps extends GroupProps {
   avatar: string;
+  rotationY?: number;
 }
 
-export const VRMAvatar: React.FC<VRMAvatarProps> = ({ avatar, ...props }) => {
+export const VRMAvatar: React.FC<VRMAvatarProps> = ({ avatar, rotationY = 0, ...props }) => {
   const gltf = useLoader(GLTFLoader, avatar, (loader) => {
     loader.register((parser) => new VRMLoaderPlugin(parser));
   });
@@ -84,7 +100,8 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ avatar, ...props }) => {
           }) ?? null;
       }
 
-      const worldPose = (results as any).za || (results as any).poseWorldLandmarks;
+      const extendedResults = results as ResultsWithWorldLandmarks;
+      const worldPose = extendedResults.poseWorldLandmarks ?? extendedResults.za;
       if (worldPose && results.poseLandmarks) {
         riggedPose.current =
           Pose.solve(worldPose, results.poseLandmarks, {
@@ -163,7 +180,7 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ avatar, ...props }) => {
 
         lookAtDestination.set(-2 * f.pupil.x, 2 * f.pupil.y, 1);
         lookAtTarget.current.position.lerp(lookAtDestination, delta * 5);
-        currentVrm.lookAt!.target = lookAtTarget.current;
+        currentVrm.lookAt?.lookAt(lookAtTarget.current.getWorldPosition(lookAtWorldPosition));
         rotateBone("neck", f.head, delta * 5, { x: 0.5, y: 0.5, z: 0.5 });
       }
 
@@ -181,26 +198,23 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ avatar, ...props }) => {
       const fingers = ["Ring", "Index", "Middle", "Thumb", "Little"] as const;
       const segments = ["Proximal", "Intermediate", "Distal"] as const;
 
-      const processHand = (ref: THand<"Left"> | THand<"Right"> | null, side: "left" | "right") => {
+      const processHand = <S extends Side>(ref: THand<S> | null, side: S) => {
         if (!ref) return;
-        const sidePrefix = side === "left" ? "Left" : "Right";
+        const sidePrefix = side;
+        const boneSide = side === "Left" ? "left" : "right";
 
         fingers.forEach((f) => {
           segments.forEach((s) => {
-            const boneName = `${side}${f}${s}` as VRMHumanBoneName;
+            const boneName = `${boneSide}${f}${s}` as VRMHumanBoneName;
             // The key on Kalidokit hands matches "LeftIndexProximal" etc.
-            const dataKey = `${sidePrefix}${f}${s}`;
-            // Use a type assertion to tell TS we know this key exists on the ref
-            const rotationValue = (ref as any)[dataKey];
-            if (rotationValue) {
-              rotateBone(boneName, rotationValue, delta * 12);
-            }
+            const dataKey = `${sidePrefix}${f}${s}` as HandKeys<S>;
+            rotateBone(boneName, ref[dataKey], delta * 12);
           });
         });
       };
 
-      processHand(riggedLeftHand.current, "left");
-      processHand(riggedRightHand.current, "right");
+      processHand(riggedLeftHand.current, "Left");
+      processHand(riggedRightHand.current, "Right");
     }
 
     currentVrm.update(delta);
@@ -208,7 +222,7 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ avatar, ...props }) => {
 
   return (
     <group {...props}>
-      <primitive object={scene} rotation-y={avatar.includes("vrm") ? Math.PI : 0} />
+      <primitive object={scene} rotation-y={rotationY} />
     </group>
   );
 };

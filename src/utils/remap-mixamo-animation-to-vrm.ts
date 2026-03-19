@@ -9,12 +9,9 @@ import { mixamoVRMRigMap } from "@/utils";
  */
 export function remapMixamoAnimationToVrm(
   vrm: VRM,
-  asset: THREE.Group | THREE.Object3D | any, // asset is often the result of GLTFLoader
+  asset: THREE.Object3D & { animations?: THREE.AnimationClip[] }, // asset is often the result of GLTFLoader
 ): THREE.AnimationClip {
-  const rawClip = THREE.AnimationClip.findByName(
-    asset.animations as THREE.AnimationClip[],
-    "mixamo.com",
-  );
+  const rawClip = THREE.AnimationClip.findByName(asset.animations ?? [], "mixamo.com");
 
   if (!rawClip) {
     throw new Error("Could not find 'mixamo.com' animation in asset.");
