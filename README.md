@@ -25,6 +25,12 @@ Designed for:
 
 ---
 
+# 🖼️ Preview / Screenshot
+
+![Preview](preview/screenshot.png)
+
+---
+
 # 🚀 Tech Stack
 
 ## Frontend
